@@ -1,13 +1,17 @@
 from collections import Counter
-punctuation = ['.', ',', ':', ';', '"', '-', '_', '?', '!', '+']
+punctuation = ['.', ',', ':', ';', '"', '-', '_', '?', '!', '+', '^', '[', ']', '(', ')']
+#digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 white_symbols = [' ', '\n', '\t', '\r']
 
 def format_to_list_extra(text):
     char_list = list(text.upper())
+    passed_char_list = []
 
     for char in char_list:
         if char in punctuation:
-            char_list.remove(char)
+            continue
+        passed_char_list.append(char)
+    char_list = passed_char_list
 
     return char_list
 
